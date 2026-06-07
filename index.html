@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joelho Forte em 12 Semanas - Protocolo Interativo</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Configuração de Tema do Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f4f5ff',
+              100: '#e9ebfe',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3',
+              800: '#1e1b4b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Import Map Restrito para React e Lucide -->
+  <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.2.0",
+        "react-dom": "https://esm.sh/react-dom@18.2.0/client",
+        "lucide-react": "https://esm.sh/lucide-react@0.344.0?external=react"
+      }
+    }
+  </script>
+
+  <!-- Babel para rodar JSX direto no navegador -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    /* Estilos Extras para animações discretas e efeitos */
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; transform: scale(1.02); }
+    }
+    .pulse-glow { animation: pulse-glow 2s infinite ease-in-out; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased">
+
+  <div id="root"></div>
+
+  <!-- Componente React Principal da Página de Vendas -->
+  <script type="text/babel" data-type="module">
+    import React, { useState } from 'react';
+    import ReactDOM from 'react-dom';
+    import { 
+      ShieldCheck, Flame, Heart, Sparkles, Check, ChevronDown, 
+      Activity, AlertTriangle, ArrowRight, Play, Star, Calendar, 
+      Clock, Dumbbell, Award, HelpCircle, FileText, Smartphone 
+    } from 'lucide-react';
+
+    function App() {
+      // Estado para o FAQ acordeão
+      const [openFaq, setOpenFaq] = useState(null);
+      
+      // Estado para a Demonstração Interativa ("Test-Drive") na página de vendas
+      const [demoPain, setDemoPain] = useState(null);
+
+      const toggleFaq = (index) => {
+        setOpenFaq(openFaq === index ? null : index);
+      };
+
+      const painFeedback = {
+        patelar: "Geralmente associada à sobrecarga patelofemoral. Tente diminuir ligeiramente a profundidade dos agachamentos e certifique-se de não projetar o joelho excessivamente à frente da linha dos pés nesta sessão.",
+        lateral_ext: "Muitas vezes relacionada ao atrito do Trato Iliotibial. Dedique um tempo extra ao alongamento de glúteos e mobilidade de quadril, evitando agachamentos unilaterais agressivos hoje.",
+        lateral_int: "Frequente na região do ligamento colateral medial ou tendões da 'pata de ganso'. Monitore ativamente para que seu joelho não caia para dentro (valgo dinâmico) ao agachar.",
+        posterior: "Comum por encurtamento ou sobrecarga dos tendões flexores (isquiotibiais). Evite alongamentos excessivos em hiperextensão completa e foque em flexões lentas e super controladas."
+      };
+
+      return (
+        <div className="w-full">
+          
+          {/* BARRA DE AVISO / GATILHO DE URGÊNCIA */}
+          <div className="bg-brand-800 text-white text-[11px] md:text-xs font-bold text-center py-2.5 px-4 tracking-wider uppercase flex items-center justify-center gap-2">
+            <span className="bg-emerald-500 text-slate-950 font-black px-1.5 py-0.5 rounded text-[10px] animate-pulse">NOVO</span>
+            Oferta Especial do Lançamento do Aplicativo V2 com Desconto Exclusivo hoje!
+          </div>
+
+          {/* HERO SECTION (Seção Principal) */}
+          <header className="relative bg-gradient-to-b from-slate-950 via-slate-900 to-indigo-950 text-white overflow-hidden pt-12 pb-20 md:py-24">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(79,70,229,0.15),transparent_45%)]"></div>
+            <div className="max-w-6xl mx-auto px-4 md:px-6 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+              
+              {/* Copy / Headline */}
+              <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <div className="inline-flex items-center gap-1.5 bg-brand-500/10 border border-brand-500/30 px-3.5 py-1.5 rounded-full text-indigo-300 text-xs font-bold uppercase tracking-wider">
+                  <Sparkles className="w-4 h-4" /> Adeus PDFs estáticos de treinamento!
+                </div>
+                <h1 className="text-3xl md:text-5xl lg:text-6xl font-black leading-tight tracking-tight">
+                  Recupere a força e a <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-teal-300 to-emerald-400">liberdade de se mover</span> sem dor no joelho.
+                </h1>
+                <p className="text-slate-300 text-base md:text-lg max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+                  Conheça o primeiro <strong className="text-white font-semibold">aplicativo interativo</strong> que te acompanha dia após dia no fortalecimento articular, monitorando suas dores e te guiando com treinos animados.
+                </p>
+
+                {/* Benefícios rápidos */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-slate-300 text-sm max-w-md mx-auto lg:mx-0 pt-2">
+                  <span className="flex items-center gap-2 justify-center lg:justify-start">
+                    <Check className="w-4.5 h-4.5 text-emerald-400 shrink-0" /> Sem precisar de aparelhos caros
+                  </span>
+                  <span className="flex items-center gap-2 justify-center lg:justify-start">
+                    <Check className="w-4.5 h-4.5 text-emerald-400 shrink-0" /> Monitoramento inteligente de dor
+                  </span>
+                  <span className="flex items-center gap-2 justify-center lg:justify-start">
+                    <Check className="w-4.5 h-4.5 text-emerald-400 shrink-0" /> Relatório para seu fisioterapeuta
+                  </span>
+                  <span className="flex items-center gap-2 justify-center lg:justify-start">
+                    <Check className="w-4.5 h-4.5 text-emerald-400 shrink-0" /> 100% de uso prático no celular
+                  </span>
+                </div>
+
+                {/* CTA Principal */}
+                <div className="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                  <a 
+                    href="#pricing" 
+                    className="w-full sm:w-auto text-center px-8 py-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm uppercase tracking-wider rounded-xl transition-all duration-300 shadow-lg shadow-emerald-500/20 hover:scale-[1.03] active:scale-95"
+                  >
+                    Quero Garantir Meu Acesso
+                  </a>
+                  <a 
+                    href="#demo" 
+                    className="flex items-center gap-2 text-indigo-300 hover:text-white text-sm font-bold transition"
+                  >
+                    <Play className="w-4 h-4 fill-indigo-300" /> Experimentar Demo Grátis
+                  </a>
+                </div>
+              </div>
+
+              {/* Mockup do Aplicativo / Área Visual */}
+              <div className="lg:col-span-5 flex justify-center">
+                <div className="relative w-72 md:w-80 bg-slate-900 p-3.5 rounded-[40px] border-[6px] border-slate-800 shadow-2xl shadow-indigo-500/10">
+                  {/* Câmera Mock */}
+                  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-5 bg-slate-800 rounded-b-2xl z-20"></div>
+                  
+                  {/* Tela Interna do App */}
+                  <div className="bg-slate-950 rounded-[30px] p-4 text-white overflow-hidden space-y-4">
+                    <div className="flex justify-between items-center text-[10px] text-slate-400 font-bold pt-2">
+                      <span>Protocolo V2</span>
+                      <span className="text-emerald-400 flex items-center gap-0.5"><Flame className="w-3.5 h-3.5" /> 8 Dias Seguidos</span>
+                    </div>
+
+                    <div className="bg-indigo-950/40 border border-indigo-900/40 p-3.5 rounded-2xl space-y-1.5">
+                      <span className="bg-emerald-500 text-slate-950 text-[9px] font-bold px-1.5 py-0.5 rounded">Fase 2 Ativa</span>
+                      <h4 className="text-xs font-black">Sentar e Levantar na Cadeira</h4>
+                      <p className="text-[10px] text-slate-400">3 séries de 12 repetições cadenciadas</p>
+                    </div>
+
+                    {/* Simulação do Boneco Animado */}
+                    <div className="bg-slate-900 rounded-xl p-3 flex justify-center border border-slate-800">
+                      <svg viewBox="0 0 100 100" className="w-20 h-20 text-brand-500">
+                        <line x1="10" y1="90" x2="90" y2="90" stroke="#475569" strokeWidth="2" />
+                        <polyline points="30,55 30,72 50,72 50,90" fill="none" stroke="#cbd5e1" strokeWidth="3" />
+                        <g className="animate-bounce">
+                          <circle cx="50" cy="26" r="5" fill="#fff" />
+                          <line x1="50" y1="31" x2="50" y2="54" stroke="#e2e8f0" strokeWidth="5.5" />
+                          <polyline points="50,54 62,64 62,90" fill="none" stroke="#4f46e5" strokeWidth="4.5" />
+                          <circle cx="62" cy="64" r="3" fill="#e11d48" />
+                        </g>
+                      </svg>
+                    </div>
+
+                    <button className="w-full py-2.5 bg-brand-600 hover:bg-brand-500 text-xs font-extrabold rounded-lg tracking-wide transition uppercase">
+                      ▶ Iniciar Cronômetro (12s)
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </header>
+
+          {/* DEMO INTERATIVA (O GRANDE DIFERENCIAL DE CONVERSÃO) */}
+          <section id="demo" className="py-16 bg-white border-y border-slate-200">
+            <div className="max-w-4xl mx-auto px-4 text-center space-y-6">
+              <div className="space-y-2">
+                <span className="text-xs font-black text-brand-600 tracking-widest uppercase block">Test-drive interativo</span>
+                <h2 className="text-2xl md:text-4xl font-extrabold">Como funciona o nosso "Mapeador de Dor" inteligente?</h2>
+                <p className="text-slate-500 text-sm md:text-base max-w-xl mx-auto font-light">
+                  Simule a seleção no painel abaixo e descubra imediatamente o feedback biomecânico focado que o app fornece para cada zona de desconforto.
+                </p>
+              </div>
+
+              {/* Simulador Interativo */}
+              <div className="bg-slate-50 border border-slate-200 rounded-3xl p-5 md:p-8 max-w-lg mx-auto text-left shadow-sm space-y-5">
+                <div className="flex justify-between items-center pb-2 border-b border-slate-200">
+                  <h4 className="text-xs font-bold text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
+                    <Activity className="w-4 h-4 text-rose-500 animate-pulse" /> Simulador de feedback do app
+                  </h4>
+                  <span className="text-[10px] font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded">
+                    INTERATIVO
+                  </span>
+                </div>
+
+                <div className="space-y-3">
+                  <label className="text-xs font-black text-slate-700 block">
+                    1. Clique em uma das áreas para testar o feedback automático:
+                  </label>
+                  <div className="grid grid-cols-2 gap-2">
+                    {[
+                      { id: 'patelar', label: 'Patela / Frente' },
+                      { id: 'lateral_ext', label: 'Lateral Externa' },
+                      { id: 'lateral_int', label: 'Lateral Interna' },
+                      { id: 'posterior', label: 'Posterior / Atrás' }
+                    ].map((loc) => {
+                      const isSelected = demoPain === loc.id;
+                      return (
+                        <button
+                          key={loc.id}
+                          onClick={() => setDemoPain(loc.id)}
+                          className={`p-3 rounded-xl text-xs text-center font-bold transition-all ${
+                            isSelected 
+                              ? 'bg-rose-50 border-2 border-rose-400 text-rose-800' 
+                              : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'
+                          }`}
+                        >
+                          {loc.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Exibição do feedback dinâmico */}
+                <div className="min-h-24 flex items-center justify-center">
+                  {demoPain ? (
+                    <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-900 space-y-1.5 animate-fade-in w-full">
+                      <p className="font-extrabold flex items-center gap-1.5">
+                        <Check className="w-4 h-4 text-emerald-600 shrink-0" /> Feedback Ativo para {demoPain.replace('_', ' ')}:
+                      </p>
+                      <p className="font-light leading-relaxed">{painFeedback[demoPain]}</p>
+                    </div>
+                  ) : (
+                    <p className="text-[11px] text-slate-400 text-center italic">
+                      Selecione uma das zonas acima para ver a inteligência corretiva do aplicativo agir em tempo real...
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* O PROBLEMA (Por que os métodos tradicionais falham?) */}
+          <section className="py-16 md:py-24 bg-slate-50">
+            <div className="max-w-5xl mx-auto px-4 md:px-6">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div className="lg:col-span-5 space-y-4">
+                  <span className="text-xs font-black text-rose-600 tracking-widest uppercase">O grande problema</span>
+                  <h2 className="text-2xl md:text-3xl font-black tracking-tight leading-tight text-slate-900">
+                    Por que a maioria das pessoas desiste no meio do caminho?
+                  </h2>
+                  <p className="text-slate-600 text-sm md:text-base font-light leading-relaxed">
+                    Você já comprou um PDF ou guia em texto com treinos e acabou esquecendo-o guardado em alguma pasta do computador ou celular?
+                  </p>
+                  <p className="text-slate-600 text-sm md:text-base font-light leading-relaxed">
+                    Sem acompanhamento diário, sem controle visual da postura correta e sem saber se a sua dor está diminuindo progressivamente, é extremamente comum desanimar.
+                  </p>
+                </div>
+
+                <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="bg-white p-5 rounded-2xl border border-slate-200/60 shadow-sm space-y-3">
+                    <div className="w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center text-rose-500 font-bold">❌</div>
+                    <h4 className="text-sm font-bold text-slate-900">Falta de Feedback de Dor</h4>
+                    <p className="text-xs text-slate-500 leading-relaxed">Você sente desconforto no exercício e não sabe se é normal ou se está prejudicando a sua recuperação.</p>
+                  </div>
+                  <div className="bg-white p-5 rounded-2xl border border-slate-200/60 shadow-sm space-y-3">
+                    <div className="w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center text-rose-500 font-bold">❌</div>
+                    <h4 className="text-sm font-bold text-slate-900">PDFs e Vídeos Longos Chatos</h4>
+                    <p className="text-xs text-slate-500 leading-relaxed">Ficar parando o treino para ver vídeos longos no YouTube ou ficar procurando fotos estáticas no e-mail cansa e gasta tempo.</p>
+                  </div>
+                  <div className="bg-white p-5 rounded-2xl border border-slate-200/60 shadow-sm space-y-3">
+                    <div className="w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center text-rose-500 font-bold">❌</div>
+                    <h4 className="text-sm font-bold text-slate-900">Sem Registro Clínico</h4>
+                    <p className="text-xs text-slate-500 leading-relaxed">Ao ir no seu médico ou fisioterapeuta, você não sabe detalhar exatamente quando sentiu dores e o que melhorou.</p>
+                  </div>
+                  <div className="bg-white p-5 rounded-2xl border border-slate-200/60 shadow-sm space-y-3">
+                    <div className="w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center text-rose-500 font-bold">❌</div>
+                    <h4 className="text-sm font-bold text-slate-900">Perda de Progresso</h4>
+                    <p className="text-xs text-slate-500 leading-relaxed">Sem metas interativas diárias de checklist e hidratacão, o hábito de treinar é facilmente quebrado.</p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          {/* O PRODUTO E AS FUNCIONALIDADES */}
+          <section className="py-20 bg-white">
+            <div className="max-w-6xl mx-auto px-4 md:px-6 space-y-12">
+              
+              <div className="text-center max-w-xl mx-auto space-y-3">
+                <span className="text-xs font-black text-brand-600 tracking-widest uppercase">Conheça o Joelho Forte em 12 Semanas</span>
+                <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">Um verdadeiro Fisioterapeuta e Personal de Bolso</h2>
+                <p className="text-slate-500 text-sm md:text-base font-light">
+                  Nós construímos o aplicativo perfeito para solucionar esses problemas de forma interativa, motivando você do primeiro ao último dia.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+                <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200/60 shadow-sm text-center space-y-4">
+                  <div className="w-12 h-12 rounded-xl bg-brand-500 text-white flex items-center justify-center mx-auto text-lg">
+                    <Activity className="w-6 h-6" />
+                  </div>
+                  <h4 className="text-base font-bold">Mapeamento</h4>
+                  <p className="text-xs text-slate-500 leading-relaxed">
+                    Registre de forma visual em qual ponto do seu joelho dói. O aplicativo responde instantaneamente com dicas biomecânicas de postura ou redução de carga para manter o treino seguro.
+                  </p>
+                </div>
+
+                <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200/60 shadow-sm text-center space-y-4">
+                  <div className="w-12 h-12 rounded-xl bg-brand-500 text-white flex items-center justify-center mx-auto text-lg">
+                    <Dumbbell className="w-6 h-6" />
+                  </div>
+                  <h4 className="text-base font-bold">Guias de Exercício em Tempo Real</h4>
+                  <p className="text-xs text-slate-500 leading-relaxed">
+                    Esqueça imagens difíceis de compreender. O app conta com ilustrações anatômicas animadas que realizam os exercícios em sintonia perfeita com as repetições solicitadas.
+                  </p>
+                </div>
+
+                <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200/60 shadow-sm text-center space-y-4">
+                  <div className="w-12 h-12 rounded-xl bg-brand-500 text-white flex items-center justify-center mx-auto text-lg">
+                    <Clock className="w-6 h-6" />
+                  </div>
+                  <h4 className="text-base font-bold">Cronômetro Integrado</h4>
+                  <p className="text-xs text-slate-500 leading-relaxed">
+                    Chega de ficar mudando de aplicativo para marcar tempos de isometria ou descanso. O cronômetro integrado emite avisos sonoros sutis de início e fim gerados pelo próprio navegador.
+                  </p>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          {/* COMO FUNCIONA O PROTOCOLO (AS 3 FASES) */}
+          <section className="py-20 bg-slate-50 border-t border-slate-200">
+            <div className="max-w-5xl mx-auto px-4 md:px-6 space-y-12">
+              <div className="text-center space-y-2">
+                <span className="text-xs font-black text-brand-600 tracking-widest uppercase">A Metodologia por Trás</span>
+                <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900">A Estrutura de Treino em 3 Fases</h2>
+                <p className="text-slate-500 text-sm md:text-base max-w-xl mx-auto font-light">
+                  Passo a passo, da redução de dor aguda até o recondicionamento seguro.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 relative">
+                
+                <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4 relative">
+                  <span className="absolute top-4 right-4 text-3xl font-black text-slate-100">01</span>
+                  <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md uppercase">Semanas 1 a 4</span>
+                  <h4 className="text-base font-extrabold text-slate-950 pt-2">Fase 1: Estabilização e Alívio</h4>
+                  <p className="text-xs text-slate-500 leading-relaxed font-light">
+                    Foco na ativação isométrica do quadríceps (Vasto Medial Oblíquo), ganho de amplitude de movimento suave e redução total de edemas por meio de técnicas específicas.
+                  </p>
+                </div>
+
+                <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4 relative">
+                  <span className="absolute top-4 right-4 text-3xl font-black text-slate-100">02</span>
+                  <span className="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md uppercase">Semanas 5 a 8</span>
+                  <h4 className="text-base font-extrabold text-slate-950 pt-2">Fase 2: Fortalecimento Progressivo</h4>
+                  <p className="text-xs text-slate-500 leading-relaxed font-light">
+                    Ganho de força muscular média, melhora significativa no controle dinâmico da patela durante movimentos cotidianos e fortalecimento dos estabilizadores secundários.
+                  </p>
+                </div>
+
+                <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4 relative">
+                  <span className="absolute top-4 right-4 text-3xl font-black text-slate-100">03</span>
+                  <span className="text-xs font-bold text-purple-600 bg-purple-50 px-2.5 py-1 rounded-md uppercase">Semanas 9 a 12</span>
+                  <h4 className="text-base font-extrabold text-slate-950 pt-2">Fase 3: Alta Performance</h4>
+                  <p className="text-xs text-slate-500 leading-relaxed font-light">
+                    Transição segura de volta para as atividades funcionais completas, agachamentos dinâmicos bilaterais mais intensos e treino refinado de desaceleração articular.
+                  </p>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+
+          {/* PREÇO E OFERTA (Seção Crucial) */}
+          <section id="pricing" className="py-20 bg-gradient-to-br from-slate-950 via-brand-950 to-slate-900 text-white relative overflow-hidden">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(16,185,129,0.1),transparent_40%)]"></div>
+            
+            <div className="max-w-4xl mx-auto px-4 md:px-6 relative z-10 text-center space-y-8">
+              
+              <div className="space-y-2">
+                <span className="text-xs font-black text-emerald-400 tracking-widest uppercase">Oferta de Lançamento por Tempo Limitado</span>
+                <h2 className="text-3xl md:text-5xl font-black">Adquira o Aplicativo Joelho Forte V2</h2>
+                <p className="text-slate-300 text-sm md:text-base max-w-xl mx-auto font-light leading-relaxed">
+                  Sem taxas mensais recorrentes, sem pegadinhas. Pague apenas uma vez e tenha acesso perpétuo para usar quando quiser.
+                </p>
+              </div>
+
+              {/* Card da Oferta */}
+              <div className="bg-slate-900/80 border-2 border-indigo-500/30 rounded-3xl p-6 md:p-10 max-w-lg mx-auto shadow-2xl relative">
+                
+                {/* Badge de Destaque */}
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-emerald-500 to-indigo-500 text-slate-950 text-[10px] font-black px-4 py-1 rounded-full uppercase tracking-widest">
+                  Acesso Vitalício Incluído
+                </div>
+
+                <div className="space-y-6 pt-2">
+                  
+                  {/* Itens Inclusos */}
+                  <ul className="text-left space-y-3.5 text-xs text-slate-300">
+                    <li className="flex items-start gap-2.5">
+                      <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                      <div>
+                        <strong className="text-white font-bold">Acesso Vitalício ao Mini-App:</strong> use no PC, celular ou Tablet.
+                      </div>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                      <div>
+                        <strong className="text-white font-bold">12 Semanas de Treinamento Completo:</strong> divididos nas 3 fases biomecânicas.
+                      </div>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                      <div>
+                        <strong className="text-white font-bold">Painel de Monitoramento de Dor:</strong> com gráfico de evolução.
+                      </div>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                      <div>
+                        <strong className="text-white font-bold">BÔNUS: Guia de Nutrição Anti-inflamatória</strong> para desinflamar cartilagens (R$ 47 vendido à parte - HOJE GRÁTIS).
+                      </div>
+                    </li>
+                  </ul>
+
+
+                  {/* Preço */}
+                  <div className="py-6 border-y border-slate-800 space-y-1">
+                    <span className="text-slate-400 text-xs line-through block">De R$ 197,00 por</span>
+                    <div className="text-5xl font-black text-white tracking-tight flex items-center justify-center gap-1.5">
+                      <span className="text-2xl font-bold">R$</span> 27<span className="text-xl font-bold text-slate-400">,90</span>
+                    </div>
+                    <span className="text-[10px] text-slate-400 block pt-1">Pagamento Único Sem Assinatura • Liberação Imediata</span>
+                  </div>
+
+                  {/* CTA Grande */}
+                  <div className="space-y-3">
+                    <a 
+                      href="LINK_DE_CHECKOUT_DA_PLATAFORMA_AQUI" 
+                      className="w-full block text-center py-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm uppercase tracking-wider rounded-xl transition duration-300 shadow-xl shadow-emerald-500/20 hover:scale-[1.02]"
+                    >
+                      Comprar com Desconto Agora
+                    </a>
+                    
+                    {/* Selos de Segurança */}
+                    <div className="flex justify-center items-center gap-4 text-[10px] text-slate-400 pt-1">
+                      <span className="flex items-center gap-1">
+                        <ShieldCheck className="w-4 h-4 text-emerald-400" /> Compra 100% Segura
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <Award className="w-4 h-4 text-indigo-400" /> 7 dias de Garantia
+                      </span>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+              
+            </div>
+          </section>
+
+          {/* PERGUNTAS FREQUENTES (FAQ) - IMPORTANTE PARA META ADS */}
+          <section className="py-20 bg-white">
+            <div className="max-w-3xl mx-auto px-4 md:px-6 space-y-10">
+              <div className="text-center space-y-2">
+                <span className="text-xs font-black text-brand-600 tracking-widest uppercase flex items-center justify-center gap-1.5">
+                  <HelpCircle className="w-4 h-4" /> Tem alguma dúvida?
+                </span>
+                <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900">Perguntas Frequentes</h2>
+                <p className="text-slate-500 text-sm font-light">
+                  Tudo o que você precisa saber antes de adquirir a sua ferramenta interativa de treinos.
+                </p>
+              </div>
+
+              {/* Acordeões de FAQ */}
+              <div className="space-y-3.5">
+                {[
+                  {
+                    q: "Eu preciso instalar algum aplicativo da Google Play ou App Store?",
+                    a: "Não! Ele é um aplicativo interativo que roda diretamente no navegador de internet do seu celular ou PC. Você receberá o link do app logo após a compra. Basta adicionar o ícone à tela inicial do seu celular, de forma incrivelmente simples."
+                  },
+                  {
+                    q: "Meus dados de progresso e nível de dor ficam salvos no celular?",
+                    a: "Sim, 100%! O aplicativo possui tecnologia de armazenamento local. Toda vez que você atualizar a página ou fechar o navegador, o seu progresso nos checklists e diários de dor continuarão perfeitamente salvos."
+                  },
+                  {
+                    q: "O programa serve para quem tem Condromalácia ou Desgaste?",
+                    a: "Sim! Ele foi estruturado justamente com base nos exercícios clínicos recomendados para o fortalecimento da musculatura ao redor da patela para dar suporte à patela de forma segura, reduzindo a sobrecarga sobre a cartilagem desgastada."
+                  },
+                  {
+                    q: "E se eu não gostar ou achar muito difícil?",
+                    a: "Você tem garantia incondicional de 7 dias! Caso sinta que o aplicativo ou o protocolo de treinamento não são o que você esperava, basta nos enviar um único e-mail para receber o reembolso integral do valor pago."
+                  },
+                  {
+                    q: "Preciso comprar pesos ou caneleiras para treinar?",
+                    a: "A maioria esmagadora dos exercícios de fortalecimento é feita usando apenas o peso do próprio corpo. Para os exercícios finais da Fase 3 de fortalecimento dinâmico, você pode improvisar com garrafas de água ou pequenos pesos que tiver em casa."
+                  }
+                ].map((item, index) => {
+                  const isOpen = openFaq === index;
+                  return (
+                    <div key={index} className="border border-slate-200 rounded-xl overflow-hidden transition duration-300">
+                      <button
+                        onClick={() => toggleFaq(index)}
+                        className="w-full flex justify-between items-center p-4 text-left font-bold text-xs md:text-sm text-slate-800 bg-slate-50 hover:bg-slate-100 transition duration-300"
+                      >
+                        <span>{item.q}</span>
+                        <ChevronDown className={`w-4.5 h-4.5 text-slate-400 transition-transform duration-300 shrink-0 ${isOpen ? 'rotate-180 text-brand-650' : ''}`} />
+                      </button>
+                      {isOpen && (
+                        <div className="p-4 bg-white text-xs text-slate-500 leading-relaxed font-light border-t border-slate-100 animate-fade-in">
+                          {item.a}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+            </div>
+          </section>
+
+          {/* RODAPÉ E AVISOS DE COMPLIANCE (OBRIGATÓRIO META ADS) */}
+          <footer className="bg-slate-950 text-slate-500 py-12 px-4 border-t border-slate-900 text-center text-[10px] md:text-xs space-y-6">
+            <div className="max-w-4xl mx-auto space-y-4">
+              <p className="font-extrabold text-slate-400 flex items-center justify-center gap-1.5 uppercase tracking-wider text-[11px]">
+                <AlertTriangle className="w-4.5 h-4.5 text-amber-500" /> AVISO LEGAL E DIRETRIZES
+              </p>
+              <p className="leading-relaxed font-light">
+                Este produto não substitui as consultas médicas regulares, o diagnóstico clínico ortopédico individualizado e/ou o acompanhamento com profissionais de fisioterapia e educação física habilitados. Os resultados individuais podem variar e dependem do comprometimento do usuário com as 12 semanas do protocolo. Caso surjam dores articulares severas ou pontadas agudas ao realizar qualquer movimento proposto pelo app, suspenda os treinos de imediato e consulte um médico.
+              </p>
+              <p className="leading-relaxed font-light text-slate-600">
+                Este site não é afiliado de forma alguma ao Facebook ou Meta Platforms Inc. A marca "Facebook" ou "Instagram" são marcas comerciais registradas de suas respectivas controladoras.
+              </p>
+            </div>
+            
+            <div className="pt-6 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4 max-w-4xl mx-auto text-[10px]">
+              <span>© {new Date().getFullYear()} Joelho Forte - Todos os direitos reservados.</span>
+              <div className="flex gap-4 text-slate-400 font-semibold">
+                <a href="#privacy" className="hover:text-white transition">Políticas de Privacidade</a>
+                <a href="#terms" className="hover:text-white transition">Termos de Uso</a>
+              </div>
+            </div>
+          </footer>
+
+        </div>
+      );
+    }
+
+    // Renderizando a Página de Vendas
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
